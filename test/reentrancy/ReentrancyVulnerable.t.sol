@@ -37,7 +37,7 @@ contract ReentrancyVulnerableTest is Test {
 
         vm.deal(company, 10 ether);
         vm.startPrank(company);
-        payout.depositReward{value: 5 ether}(honestHunter);              // hacker honnete : 5 ETH
+        payout.depositReward{value: 5 ether}(honestHunter); // hacker honnete : 5 ETH
         payout.depositReward{value: 1 ether}(address(attackerContract)); // attaquant : 1 ETH legitime
         vm.stopPrank();
     }

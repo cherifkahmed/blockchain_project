@@ -12,13 +12,12 @@ contract BountyPayout {
     // CORRIGE : pattern Checks-Effects-Interactions
     function withdrawReward() external {
         uint256 amount = rewards[msg.sender];
-        require(amount > 0, "No reward");        // 1. Checks
+        require(amount > 0, "No reward"); // 1. Checks
 
-        rewards[msg.sender] = 0;                 // 2. Effects : solde a 0 AVANT l'envoi
+        rewards[msg.sender] = 0; // 2. Effects : solde a 0 AVANT l'envoi
 
-        (bool ok, ) = msg.sender.call{value: amount}(""); // 3. Interactions
+        (bool ok,) = msg.sender.call{value: amount}(""); // 3. Interactions
         require(ok, "Transfer failed");
     }
 }
-
 

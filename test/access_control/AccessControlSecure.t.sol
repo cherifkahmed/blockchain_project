@@ -32,7 +32,7 @@ contract AccessControlSecureTest is Test {
         vm.prank(company);
         reg.closeProgram(1);
 
-        (, , bool active) = reg.programs(1);
+        (,, bool active) = reg.programs(1);
         assertFalse(active);
     }
 }

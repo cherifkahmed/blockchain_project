@@ -16,10 +16,10 @@ contract BountyPayout {
         uint256 amount = rewards[msg.sender];
         require(amount > 0, "No reward");
 
-        (bool ok, ) = msg.sender.call{value: amount}(""); // 1. interaction
+        (bool ok,) = msg.sender.call{value: amount}(""); // 1. interaction
         require(ok, "Transfer failed");
 
-        rewards[msg.sender] = 0;                          // 2. effet (trop tard)
+        rewards[msg.sender] = 0; // 2. effet (trop tard)
     }
 }
 

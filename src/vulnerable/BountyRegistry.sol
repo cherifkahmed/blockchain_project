@@ -3,9 +3,9 @@ pragma solidity ^0.8.20;
 
 contract BountyRegistry {
     struct Program {
-        address owner;   // l'entreprise qui a cree le programme
-        uint256 reward;  // recompense en wei
-        bool active;     // programme ouvert ou ferme
+        address owner; // l'entreprise qui a cree le programme
+        uint256 reward; // recompense en wei
+        bool active; // programme ouvert ou ferme
     }
 
     uint256 public programCount;
