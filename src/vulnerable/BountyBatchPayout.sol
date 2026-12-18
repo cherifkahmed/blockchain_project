@@ -21,7 +21,7 @@ contract BountyBatchPayout {
             uint256 amount = rewards[hunter];
             rewards[hunter] = 0;
 
-            (bool ok, ) = hunter.call{value: amount}("");
+            (bool ok,) = hunter.call{value: amount}("");
             require(ok, "Payment failed"); // un seul echec annule TOUT
         }
     }

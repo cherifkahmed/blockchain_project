@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -17,7 +16,7 @@ contract BountyBatchPayout {
 
         rewards[msg.sender] = 0; // effet avant interaction
 
-        (bool ok, ) = msg.sender.call{value: amount}("");
+        (bool ok,) = msg.sender.call{value: amount}("");
         require(ok, "Transfer failed");
     }
 }
