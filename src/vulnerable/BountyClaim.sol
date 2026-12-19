@@ -15,7 +15,7 @@ contract BountyClaim {
         require(finderOf[findingHash] == address(0), "Already claimed");
         finderOf[findingHash] = msg.sender;
 
-        (bool ok, ) = msg.sender.call{value: REWARD}("");
+        (bool ok,) = msg.sender.call{value: REWARD}("");
         require(ok, "Payment failed");
     }
 }

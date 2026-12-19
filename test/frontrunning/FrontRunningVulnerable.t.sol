@@ -8,7 +8,7 @@ contract FrontRunningVulnerableTest is Test {
     BountyClaim claimC;
 
     address company = makeAddr("company");
-    address alice = makeAddr("alice");       // hacker honnete
+    address alice = makeAddr("alice"); // hacker honnete
     address attacker = makeAddr("attacker"); // copie la transaction d'Alice
 
     bytes32 finding = keccak256("SQL injection on /login");
