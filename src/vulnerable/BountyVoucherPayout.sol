@@ -21,7 +21,7 @@ contract BountyVoucherPayout {
         address recovered = ecrecover(voucherDigest(hunter, amount), v, r, s);
         require(recovered != address(0) && recovered == signer, "Invalid signature");
 
-        (bool ok, ) = hunter.call{value: amount}("");
+        (bool ok,) = hunter.call{value: amount}("");
         require(ok, "Payment failed");
     }
 }

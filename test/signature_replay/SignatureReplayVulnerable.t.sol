@@ -7,7 +7,7 @@ import {BountyVoucherPayout} from "../../src/vulnerable/BountyVoucherPayout.sol"
 contract SignatureReplayVulnerableTest is Test {
     BountyVoucherPayout payout;
 
-    uint256 companyKey = 0xA11CE;          // cle de TEST, sans aucune valeur
+    uint256 companyKey = 0xA11CE; // cle de TEST, sans aucune valeur
     address company;
     address alice = makeAddr("alice");
 
@@ -17,7 +17,7 @@ contract SignatureReplayVulnerableTest is Test {
 
         vm.deal(company, 10 ether);
         vm.prank(company);
-        payout.fund{value: 5 ether}();     // cagnotte : 5 ETH (argent d'autres hackers inclus)
+        payout.fund{value: 5 ether}(); // cagnotte : 5 ETH (argent d'autres hackers inclus)
     }
 
     function test_replayDrainsContract() public {
@@ -42,5 +42,4 @@ contract SignatureReplayVulnerableTest is Test {
         assertEq(address(payout).balance, 0);
     }
 }
-
 
