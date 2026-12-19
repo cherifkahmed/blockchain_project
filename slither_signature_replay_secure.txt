@@ -1,0 +1,32 @@
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/kido/4eme-projects/blockchain/project/EtherShield2.0)
+'forge config --json' running
+'forge build --build-info --deny never src/secure/BountyVoucherPayout.sol' running (wd: /home/kido/4eme-projects/blockchain/project/EtherShield2.0)
+INFO:Detectors:
+Detector: missing-zero-check
+BountyVoucherPayout.constructor(address)._signer (src/secure/BountyVoucherPayout.sol#14) lacks a zero-check on :
+		- signer = _signer (src/secure/BountyVoucherPayout.sol#15)
+BountyVoucherPayout.claim(address,uint256,uint256,uint256,uint8,bytes32,bytes32).hunter (src/secure/BountyVoucherPayout.sol#34) lacks a zero-check on :
+		- (ok,None) = hunter.call{value: amount}() (src/secure/BountyVoucherPayout.sol#51)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: timestamp
+BountyVoucherPayout.claim(address,uint256,uint256,uint256,uint8,bytes32,bytes32) (src/secure/BountyVoucherPayout.sol#33-53) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= deadline,Voucher expired) (src/secure/BountyVoucherPayout.sol#42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/secure/BountyVoucherPayout.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in BountyVoucherPayout.claim(address,uint256,uint256,uint256,uint8,bytes32,bytes32) (src/secure/BountyVoucherPayout.sol#33-53):
+	- (ok,None) = hunter.call{value: amount}() (src/secure/BountyVoucherPayout.sol#51)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:src/secure/BountyVoucherPayout.sol analyzed (1 contracts with 102 detectors), 5 result(s) found

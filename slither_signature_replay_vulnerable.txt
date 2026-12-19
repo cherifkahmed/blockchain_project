@@ -1,0 +1,26 @@
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/kido/4eme-projects/blockchain/project/EtherShield2.0)
+'forge config --json' running
+'forge build --build-info --deny never src/vulnerable/BountyVoucherPayout.sol' running (wd: /home/kido/4eme-projects/blockchain/project/EtherShield2.0)
+INFO:Detectors:
+Detector: missing-zero-check
+BountyVoucherPayout.constructor(address)._signer (src/vulnerable/BountyVoucherPayout.sol#7) lacks a zero-check on :
+		- signer = _signer (src/vulnerable/BountyVoucherPayout.sol#8)
+BountyVoucherPayout.claim(address,uint256,uint8,bytes32,bytes32).hunter (src/vulnerable/BountyVoucherPayout.sol#20) lacks a zero-check on :
+		- (ok,None) = hunter.call{value: amount}() (src/vulnerable/BountyVoucherPayout.sol#24)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/vulnerable/BountyVoucherPayout.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in BountyVoucherPayout.claim(address,uint256,uint8,bytes32,bytes32) (src/vulnerable/BountyVoucherPayout.sol#20-26):
+	- (ok,None) = hunter.call{value: amount}() (src/vulnerable/BountyVoucherPayout.sol#24)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:src/vulnerable/BountyVoucherPayout.sol analyzed (1 contracts with 102 detectors), 4 result(s) found
