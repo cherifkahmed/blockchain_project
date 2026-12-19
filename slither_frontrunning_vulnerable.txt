@@ -1,0 +1,25 @@
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/ameni/blockchain_project)
+'forge config --json' running
+'forge build --build-info --deny never src/vulnerable/BountyClaim.sol' running (wd: /home/ameni/blockchain_project)
+INFO:Detectors:
+Detector: arbitrary-send-eth
+BountyClaim.claim(bytes32) (src/vulnerable/BountyClaim.sol#13-19) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = msg.sender.call{value: REWARD}() (src/vulnerable/BountyClaim.sol#16-18)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/vulnerable/BountyClaim.sol#1-2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in BountyClaim.claim(bytes32) (src/vulnerable/BountyClaim.sol#13-19):
+	- (ok,None) = msg.sender.call{value: REWARD}() (src/vulnerable/BountyClaim.sol#16-18)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:src/vulnerable/BountyClaim.sol analyzed (1 contracts with 102 detectors), 3 result(s) found
