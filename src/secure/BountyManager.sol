@@ -2,13 +2,18 @@
 pragma solidity ^0.8.20;
 
 contract BountyManager {
-    enum ReportState { Pending, Approved, Paid, Rejected }
+    enum ReportState {
+        Pending,
+        Approved,
+        Paid,
+        Rejected
+    }
 
     struct Program {
         address owner;
-        uint256 rewardPool;       // ETH encore detenus pour ce programme
+        uint256 rewardPool; // ETH encore detenus pour ce programme
         uint256 rewardPerReport;
-        uint256 reserved;         // ETH promis a des rapports approuves, pas encore payes
+        uint256 reserved; // ETH promis a des rapports approuves, pas encore payes
         bool active;
     }
 
@@ -80,10 +85,7 @@ contract BountyManager {
         emit ProgramCreated(programId, msg.sender, msg.value, rewardPerReport);
     }
 
-    function setReward(uint256 programId, uint256 rewardPerReport)
-        external
-        onlyProgramOwner(programId)
-    {
+    function setReward(uint256 programId, uint256 rewardPerReport) external onlyProgramOwner(programId) {
         if (!programs[programId].active) revert ProgramNotActive();
         if (rewardPerReport == 0 || rewardPerReport > programs[programId].rewardPool) {
             revert InvalidReward();

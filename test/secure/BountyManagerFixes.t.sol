@@ -70,7 +70,7 @@ contract BountyManagerFixesTest is Test {
 
         assertEq(company.balance, 19 ether); // 20 - 5 + 4 recuperes
 
-        (, uint256 pool, , uint256 reserved, ) = manager.programs(programId);
+        (, uint256 pool,, uint256 reserved,) = manager.programs(programId);
         assertEq(pool, 1 ether);
         assertEq(reserved, 1 ether);
         assertEq(address(manager).balance, 1 ether);
