@@ -6,6 +6,29 @@ import {BountyRegistry} from "../../src/secure/BountyRegistry.sol";
 import {BountyPayout} from "../../src/secure/BountyPayout.sol";
 import {BountyVoucherPayout} from "../../src/secure/BountyVoucherPayout.sol";
 
+// Hunter malveillant : tente de rappeler withdrawReward() pendant qu'il recoit l'ETH
+contract FuzzAttacker {
+    BountyPayout public immutable target;
+    uint256 public immutable maxDepth;
+    uint256 public depth;
+
+    constructor(BountyPayout _target, uint256 _maxDepth) {
+        target = _target;
+        maxDepth = _maxDepth;
+    }
+
+    function attack() external {
+        target.withdrawReward();
+    }
+
+    receive() external payable {
+        if (depth < maxDepth) {
+            depth++;
+            try target.withdrawReward() {} catch {}
+        }
+    }
+}
+
 contract FuzzSecureTest is Test {
     BountyRegistry reg;
     BountyPayout payout;
@@ -49,7 +72,7 @@ contract FuzzSecureTest is Test {
         reg.setReward(1, newReward);
     }
 
-    // ---------- Reentrancy / retrait ----------
+    // ---------- Retrait : montant exact ----------
 
     // Pour n'importe quel montant, le hacker recoit exactement son du et le contrat se vide
     function testFuzz_withdrawPaysExactAmount(uint256 amount) public {
@@ -64,6 +87,27 @@ contract FuzzSecureTest is Test {
         assertEq(alice.balance, amount);
         assertEq(address(payout).balance, 0);
         assertEq(payout.rewards(alice), 0);
+    }
+
+    // ---------- Reentrancy ----------
+
+    // Quel que soit le montant et le nombre de rappels, l'attaquant ne recoit que son du
+    function testFuzz_reentrancyCannotStealFunds(uint256 amount, uint256 depthSeed) public {
+        amount = bound(amount, 1, 10 ether);
+        uint256 maxDepth = bound(depthSeed, 1, 5);
+
+        FuzzAttacker attacker = new FuzzAttacker(payout, maxDepth);
+
+        vm.startPrank(company);
+        payout.depositReward{value: amount}(address(attacker));
+        payout.depositReward{value: amount}(alice); // fonds a proteger
+        vm.stopPrank();
+
+        attacker.attack();
+
+        assertEq(address(attacker).balance, amount);
+        assertEq(address(payout).balance, amount);
+        assertEq(payout.rewards(address(attacker)), 0);
     }
 
     // ---------- Signature Replay ----------
