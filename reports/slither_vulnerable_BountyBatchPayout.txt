@@ -1,0 +1,39 @@
+
+Detector: reentrancy-eth
+Reentrancy in BountyBatchPayout.payAll() (src/vulnerable/BountyBatchPayout.sol#18-27):
+	External calls:
+	- (ok,None) = hunter.call{value: amount}() (src/vulnerable/BountyBatchPayout.sol#24)
+	State variables written after the call(s):
+	- rewards[hunter] = 0 (src/vulnerable/BountyBatchPayout.sol#22)
+	BountyBatchPayout.rewards (src/vulnerable/BountyBatchPayout.sol#6) can be used in cross function reentrancies:
+	- BountyBatchPayout.depositReward(address) (src/vulnerable/BountyBatchPayout.sol#9-15)
+	- BountyBatchPayout.payAll() (src/vulnerable/BountyBatchPayout.sol#18-27)
+	- BountyBatchPayout.rewards (src/vulnerable/BountyBatchPayout.sol#6)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+
+Detector: calls-loop
+BountyBatchPayout.payAll() (src/vulnerable/BountyBatchPayout.sol#18-27) has external calls inside a loop: (ok,None) = hunter.call{value: amount}() (src/vulnerable/BountyBatchPayout.sol#24)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/vulnerable/BountyBatchPayout.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in BountyBatchPayout.payAll() (src/vulnerable/BountyBatchPayout.sol#18-27):
+	- (ok,None) = hunter.call{value: amount}() (src/vulnerable/BountyBatchPayout.sol#24)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: cache-array-length
+Loop condition i < hunters.length (src/vulnerable/BountyBatchPayout.sol#19) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+src/vulnerable/BountyBatchPayout.sol analyzed (1 contracts with 102 detectors), 5 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/yasmine/blockchain_project)
+'forge config --json' running
+'forge build --build-info --deny never src/vulnerable/BountyBatchPayout.sol' running (wd: /home/yasmine/blockchain_project)

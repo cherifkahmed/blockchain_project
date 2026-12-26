@@ -1,0 +1,19 @@
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/secure/BountyPayout.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in BountyPayout.withdrawReward() (src/secure/BountyPayout.sol#13-21):
+	- (ok,None) = msg.sender.call{value: amount}() (src/secure/BountyPayout.sol#19)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+src/secure/BountyPayout.sol analyzed (1 contracts with 102 detectors), 2 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/yasmine/blockchain_project)
+'forge config --json' running
+'forge build --build-info --deny never src/secure/BountyPayout.sol' running (wd: /home/yasmine/blockchain_project)

@@ -1,0 +1,347 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "claim",
+            "source_mapping": {
+              "start": 423,
+              "length": 266,
+              "filename_relative": "src/vulnerable/BountyClaim.sol",
+              "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+              "filename_short": "src/vulnerable/BountyClaim.sol",
+              "is_dependency": false,
+              "lines": [
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "BountyClaim",
+                "source_mapping": {
+                  "start": 58,
+                  "length": 633,
+                  "filename_relative": "src/vulnerable/BountyClaim.sol",
+                  "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+                  "filename_short": "src/vulnerable/BountyClaim.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "claim(bytes32)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = msg.sender.call{value: REWARD}()",
+            "source_mapping": {
+              "start": 596,
+              "length": 47,
+              "filename_relative": "src/vulnerable/BountyClaim.sol",
+              "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+              "filename_short": "src/vulnerable/BountyClaim.sol",
+              "is_dependency": false,
+              "lines": [
+                18
+              ],
+              "starting_column": 9,
+              "ending_column": 56
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 423,
+                  "length": 266,
+                  "filename_relative": "src/vulnerable/BountyClaim.sol",
+                  "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+                  "filename_short": "src/vulnerable/BountyClaim.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "BountyClaim",
+                    "source_mapping": {
+                      "start": 58,
+                      "length": 633,
+                      "filename_relative": "src/vulnerable/BountyClaim.sol",
+                      "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+                      "filename_short": "src/vulnerable/BountyClaim.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(bytes32)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "BountyClaim.claim(bytes32) (src/vulnerable/BountyClaim.sol#14-20) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = msg.sender.call{value: REWARD}() (src/vulnerable/BountyClaim.sol#18)\n",
+        "markdown": "[BountyClaim.claim(bytes32)](src/vulnerable/BountyClaim.sol#L14-L20) sends eth to arbitrary user\n\tDangerous calls:\n\t- [(ok,None) = msg.sender.call{value: REWARD}()](src/vulnerable/BountyClaim.sol#L18)\n",
+        "first_markdown_element": "src/vulnerable/BountyClaim.sol#L14-L20",
+        "id": "44ab05470751c9ce31657b0ad02a982ec0730e781ac8d319028ed3d3e85e03b8",
+        "check": "arbitrary-send-eth",
+        "impact": "High",
+        "confidence": "Medium",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations"
+      },
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "^0.8.20",
+            "source_mapping": {
+              "start": 32,
+              "length": 24,
+              "filename_relative": "src/vulnerable/BountyClaim.sol",
+              "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+              "filename_short": "src/vulnerable/BountyClaim.sol",
+              "is_dependency": false,
+              "lines": [
+                2
+              ],
+              "starting_column": 1,
+              "ending_column": 25
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "^",
+                "0.8",
+                ".20"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (src/vulnerable/BountyClaim.sol#2)\n",
+        "markdown": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- [^0.8.20](src/vulnerable/BountyClaim.sol#L2)\n",
+        "first_markdown_element": "src/vulnerable/BountyClaim.sol#L2",
+        "id": "e617798897b1836e87c3e12575d55cbd3cfac1366d7d9f9fcc69910e21dfcc93",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "claim",
+            "source_mapping": {
+              "start": 423,
+              "length": 266,
+              "filename_relative": "src/vulnerable/BountyClaim.sol",
+              "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+              "filename_short": "src/vulnerable/BountyClaim.sol",
+              "is_dependency": false,
+              "lines": [
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "BountyClaim",
+                "source_mapping": {
+                  "start": 58,
+                  "length": 633,
+                  "filename_relative": "src/vulnerable/BountyClaim.sol",
+                  "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+                  "filename_short": "src/vulnerable/BountyClaim.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "claim(bytes32)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = msg.sender.call{value: REWARD}()",
+            "source_mapping": {
+              "start": 596,
+              "length": 47,
+              "filename_relative": "src/vulnerable/BountyClaim.sol",
+              "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+              "filename_short": "src/vulnerable/BountyClaim.sol",
+              "is_dependency": false,
+              "lines": [
+                18
+              ],
+              "starting_column": 9,
+              "ending_column": 56
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 423,
+                  "length": 266,
+                  "filename_relative": "src/vulnerable/BountyClaim.sol",
+                  "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+                  "filename_short": "src/vulnerable/BountyClaim.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "BountyClaim",
+                    "source_mapping": {
+                      "start": 58,
+                      "length": 633,
+                      "filename_relative": "src/vulnerable/BountyClaim.sol",
+                      "filename_absolute": "/home/yasmine/blockchain_project/src/vulnerable/BountyClaim.sol",
+                      "filename_short": "src/vulnerable/BountyClaim.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(bytes32)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in BountyClaim.claim(bytes32) (src/vulnerable/BountyClaim.sol#14-20):\n\t- (ok,None) = msg.sender.call{value: REWARD}() (src/vulnerable/BountyClaim.sol#18)\n",
+        "markdown": "Low level call in [BountyClaim.claim(bytes32)](src/vulnerable/BountyClaim.sol#L14-L20):\n\t- [(ok,None) = msg.sender.call{value: REWARD}()](src/vulnerable/BountyClaim.sol#L18)\n",
+        "first_markdown_element": "src/vulnerable/BountyClaim.sol#L14-L20",
+        "id": "82a16dd3525a2476ba28e4d07cca7099d2443526a7ac937327ae846d68e14917",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High",
+        "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+      }
+    ]
+  }
+}

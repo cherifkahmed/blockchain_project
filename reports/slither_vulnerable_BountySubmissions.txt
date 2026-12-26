@@ -1,0 +1,22 @@
+
+Detector: tx-origin
+BountySubmissions.approveReport(uint256) (src/vulnerable/BountySubmissions.sol#26-29) uses tx.origin for authorization: require(bool,string)(tx.origin == admin,Not admin) (src/vulnerable/BountySubmissions.sol#27)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/vulnerable/BountySubmissions.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: immutable-states
+BountySubmissions.admin (src/vulnerable/BountySubmissions.sol#11) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+src/vulnerable/BountySubmissions.sol analyzed (1 contracts with 102 detectors), 3 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/yasmine/blockchain_project)
+'forge config --json' running
+'forge build --build-info --deny never src/vulnerable/BountySubmissions.sol' running (wd: /home/yasmine/blockchain_project)

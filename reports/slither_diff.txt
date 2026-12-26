@@ -1,0 +1,19 @@
+=== BountyRegistry : '<' = seulement dans le vulnerable, '>' = seulement dans le secure
+=== BountyPayout : '<' = seulement dans le vulnerable, '>' = seulement dans le secure
+2d1
+< Detector: reentrancy-eth
+=== BountySubmissions : '<' = seulement dans le vulnerable, '>' = seulement dans le secure
+3d2
+< Detector: tx-origin
+=== BountyBatchPayout : '<' = seulement dans le vulnerable, '>' = seulement dans le secure
+1,2d0
+< Detector: cache-array-length
+< Detector: calls-loop
+4d1
+< Detector: reentrancy-eth
+=== BountyClaim : '<' = seulement dans le vulnerable, '>' = seulement dans le secure
+1d0
+< Detector: arbitrary-send-eth
+=== BountyVoucherPayout : '<' = seulement dans le vulnerable, '>' = seulement dans le secure
+3a4
+> Detector: timestamp

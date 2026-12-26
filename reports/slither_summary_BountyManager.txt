@@ -1,0 +1,23 @@
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/yasmine/blockchain_project)
+'forge config --json' running
+'forge build --build-info --deny never src/secure/BountyManager.sol' running (wd: /home/yasmine/blockchain_project)
+INFO:Printers:
+Compiled with Foundry
+Total number of contracts in source files: 1
+Source lines of code (SLOC) in source files: 159
+Number of  assembly lines: 0
+Number of optimization issues: 0
+Number of informational issues: 3
+Number of low issues: 2
+Number of medium issues: 0
+Number of high issues: 0
+
+
++---------------+-------------+------+------------+--------------+-------------+
+| Name          | # functions | ERCS | ERC20 info | Complex code | Features    |
++---------------+-------------+------+------------+--------------+-------------+
+| BountyManager | 11          |      |            | No           | Receive ETH |
+|               |             |      |            |              | Send ETH    |
++---------------+-------------+------+------------+--------------+-------------+
+INFO:Slither:src/secure/BountyManager.sol analyzed (1 contracts)

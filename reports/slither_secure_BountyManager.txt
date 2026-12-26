@@ -1,0 +1,34 @@
+
+Detector: reentrancy-events
+Reentrancy in BountyManager.withdrawReward() (src/secure/BountyManager.sol#191-201):
+	External calls:
+	- (ok,None) = msg.sender.call{value: amount}() (src/secure/BountyManager.sol#197)
+	Event emitted after the call(s):
+	- RewardWithdrawn(msg.sender,amount) (src/secure/BountyManager.sol#200)
+Reentrancy in BountyManager.withdrawUnusedPool(uint256) (src/secure/BountyManager.sol#104-117):
+	External calls:
+	- (ok,None) = msg.sender.call{value: amount}() (src/secure/BountyManager.sol#113)
+	Event emitted after the call(s):
+	- PoolWithdrawn(programId,msg.sender,amount) (src/secure/BountyManager.sol#116)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/secure/BountyManager.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in BountyManager.withdrawUnusedPool(uint256) (src/secure/BountyManager.sol#104-117):
+	- (ok,None) = msg.sender.call{value: amount}() (src/secure/BountyManager.sol#113)
+Low level call in BountyManager.withdrawReward() (src/secure/BountyManager.sol#191-201):
+	- (ok,None) = msg.sender.call{value: amount}() (src/secure/BountyManager.sol#197)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+src/secure/BountyManager.sol analyzed (1 contracts with 102 detectors), 5 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/yasmine/blockchain_project)
+'forge config --json' running
+'forge build --build-info --deny never src/secure/BountyManager.sol' running (wd: /home/yasmine/blockchain_project)

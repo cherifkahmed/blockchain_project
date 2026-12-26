@@ -1,0 +1,21 @@
+
+Detector: locked-ether
+Contract locking ether found:
+	Contract BountyRegistry (src/secure/BountyRegistry.sol#4-38) has payable functions:
+	 - BountyRegistry.createProgram() (src/secure/BountyRegistry.sol#24-29)
+	But does not have a function to withdraw the ether
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#contracts-that-lock-ether
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (src/secure/BountyRegistry.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+src/secure/BountyRegistry.sol analyzed (1 contracts with 102 detectors), 2 result(s) found
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: /home/yasmine/blockchain_project)
+'forge config --json' running
+'forge build --build-info --deny never src/secure/BountyRegistry.sol' running (wd: /home/yasmine/blockchain_project)
